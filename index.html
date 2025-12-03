@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecast</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <!-- Search Screen -->
+    <div class="search-screen" id="searchScreen">
+        <div class="container">
+            <div class="header">
+                <i class="fas fa-cloud-sun"></i>
+                <h1>Weather Dashboard</h1>
+                <p>Get comprehensive weather information for any city</p>
+            </div>
+
+            <div class="search-section">
+                <div class="input-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="city" placeholder="Enter city name..." autocomplete="off">
+                    <button id="getWeather">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="error-message" id="error"></div>
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Getting weather data...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weather Dashboard -->
+    <div class="weather-dashboard hidden" id="weatherDashboard">
+        <div class="top-bar">
+            <div class="location-info">
+                <h2 id="dashboardCity">Weather Dashboard</h2>
+                <p id="dashboardDate">Select a city to view weather</p>
+            </div>
+            <button class="new-search-btn" id="newSearchBtn">
+                <i class="fas fa-search"></i> New Search
+            </button>
+        </div>
+
+        <div class="dashboard-content">
+
+        <!-- Current Weather Card -->
+        <div class="weather-card" id="weatherBox">
+            <div class="weather-main">
+                <div class="weather-icon-container">
+                    <img id="weatherIcon" alt="Weather Icon" />
+                </div>
+                <div class="temperature-section">
+                    <h2 id="temperature"></h2>
+                    <p id="description"></p>
+                </div>
+            </div>
+            
+            <div class="location-info">
+                <h3 id="cityName"></h3>
+                <p id="dateTime"></p>
+            </div>
+            
+            <div class="weather-details">
+                <div class="detail-item">
+                    <i class="fas fa-eye"></i>
+                    <span>Feels like</span>
+                    <span id="feelsLike"></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-tint"></i>
+                    <span>Humidity</span>
+                    <span id="humidity"></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-wind"></i>
+                    <span>Wind Speed</span>
+                    <span id="windSpeed"></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-thermometer-half"></i>
+                    <span>Pressure</span>
+                    <span id="pressure"></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-sun"></i>
+                    <span>UV Index</span>
+                    <span id="uvIndex"></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-eye-low-vision"></i>
+                    <span>Visibility</span>
+                    <span id="visibility"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs" id="navTabs">
+            <button class="tab-btn active" data-tab="hourly">
+                <i class="fas fa-clock"></i>
+                <span>Hourly</span>
+            </button>
+            <button class="tab-btn" data-tab="daily">
+                <i class="fas fa-calendar-week"></i>
+                <span>5-Day</span>
+            </button>
+            <button class="tab-btn" data-tab="map">
+                <i class="fas fa-map"></i>
+                <span>Map</span>
+            </button>
+            <button class="tab-btn" data-tab="air">
+                <i class="fas fa-wind"></i>
+                <span>Air Quality</span>
+            </button>
+        </div>
+
+        <!-- Hourly Forecast -->
+        <div class="forecast-section active" id="hourlyForecast">
+            <h3><i class="fas fa-clock"></i> 24-Hour Forecast</h3>
+            <div class="hourly-container" id="hourlyContainer"></div>
+        </div>
+
+        <!-- 5-Day Forecast -->
+        <div class="forecast-section" id="dailyForecast">
+            <h3><i class="fas fa-calendar-week"></i> 5-Day Forecast</h3>
+            <div class="daily-container" id="dailyContainer"></div>
+        </div>
+
+        <!-- Weather Map -->
+        <div class="forecast-section" id="weatherMap">
+            <h3><i class="fas fa-map"></i> Weather Map</h3>
+            <div class="map-controls">
+                <button class="map-btn active" data-layer="temp">Temperature</button>
+                <button class="map-btn" data-layer="precipitation">Rain</button>
+                <button class="map-btn" data-layer="clouds">Clouds</button>
+                <button class="map-btn" data-layer="wind">Wind</button>
+            </div>
+            <div class="map-container">
+                <iframe id="weatherMapFrame" frameborder="0"></iframe>
+            </div>
+        </div>
+
+        <!-- Air Quality -->
+        <div class="forecast-section" id="airQuality">
+            <h3><i class="fas fa-wind"></i> Air Quality Index</h3>
+            <div class="air-quality-container" id="airQualityContainer">
+                <div class="aqi-main">
+                    <div class="aqi-value" id="aqiValue">--</div>
+                    <div class="aqi-status" id="aqiStatus">Loading...</div>
+                </div>
+                <div class="aqi-details" id="aqiDetails"></div>
+            </div>
+        </div>
+
+        <!-- Recent Searches -->
+        <div class="recent-searches" id="recentSearches">
+            <h4><i class="fas fa-history"></i> Recent Searches</h4>
+            <div class="recent-list" id="recentList"></div>
+        </div>
+        
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
